@@ -12,7 +12,7 @@ import os
 FEATURE_FILE = '280_gunluk_feature_seti_.xlsx'
 MODEL_V2_PATH = 'v2_experiment/fintech_v2_model'
 MODEL_V3_PATH = 'v3_experiment/fintech_v3_model'
-OUTPUT_HTML = 'Sinyal_Analiz_Raporu.html'
+OUTPUT_HTML = os.path.join('reports', 'Sinyal_Analiz_Raporu.html')
 CONFIDENCE_THRESHOLD = 0.55
 
 def apply_filter(signals, scores, threshold):
@@ -637,6 +637,7 @@ def create_web_report():
     template = jinja2.Template(template_str)
     html_content = template.render(stocks=unique_stocks, stocks_data=stocks_data, summary=summary_data)
     
+    os.makedirs(os.path.dirname(OUTPUT_HTML), exist_ok=True)
     with open(OUTPUT_HTML, 'w', encoding='utf-8') as f:
         f.write(html_content)
         

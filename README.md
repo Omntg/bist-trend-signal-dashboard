@@ -21,12 +21,16 @@
 
 ## Rapor çıktıları
 
-İndirip tarayıcıda açabileceğiniz [sinyal raporu](Sinyal_Analiz_Raporu.html) hisse seçimi, üç ve beş dönemlik sinyal serileri ve kural tabanlı referans trendi içerir. Özet tabloda son sinyalin yönü, tarihi ve fiyatı görülür.
+İndirip tarayıcıda açabileceğiniz [sinyal raporu](reports/Sinyal_Analiz_Raporu.html) hisse seçimi, üç ve beş dönemlik sinyal serileri ve kural tabanlı referans trendi içerir. Özet tabloda son sinyalin yönü, tarihi ve fiyatı görülür.
 
 Model değerlendirme dosyaları, her deney için tahmin edilen sınıfların referans sınıflarla nasıl eşleştiğini gösterir.
 
 - [Üç dönemlik modelin karışıklık matrisi](v2_experiment/CM_V2_Model_%283_Gun%29.png)
 - [Beş dönemlik modelin karışıklık matrisi](v3_experiment/CM_V3_Model_%285_Gun%29.png)
+
+## Klasör yapısı
+
+`v2_experiment/` ve `v3_experiment/` eğitilmiş modelleri ve değerlendirme grafiklerini, `reports/` üretilen raporu içerir. Çalıştırılabilir betikler kök dizindedir.
 
 ## Raporu yeniden oluşturma
 
@@ -37,4 +41,4 @@ python -m pip install pandas numpy openpyxl pycaret plotly jinja2
 python visualize_signals_web.py
 ```
 
-Betiğin ürettiği `Sinyal_Analiz_Raporu.html` dosyasını tarayıcıda açın. Ham veriyi ve öznitelik tablosunu güncellemek için önce veri toplama betiklerinden birini, ardından `daily_features_only.py` dosyasını çalıştırın. Rapor tarihsel sinyalleri karşılaştırır.
+Betiğin ürettiği `reports/Sinyal_Analiz_Raporu.html` dosyasını tarayıcıda açın. Ham veriyi ve öznitelik tablosunu güncellemek için önce veri toplama betiklerinden birini, ardından `daily_features_only.py` dosyasını çalıştırın. Rapor tarihsel sinyalleri karşılaştırır.
