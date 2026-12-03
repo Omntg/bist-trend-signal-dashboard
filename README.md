@@ -6,8 +6,6 @@
 | **Ne yapar?** | Her hisse için model sinyallerini ve kural tabanlı referansı etkileşimli grafik ve özet tabloda gösterir. |
 | **Kullanılan teknolojiler** | Python, pandas, NumPy, PyCaret, AutoGluon, isyatirimhisse, Plotly, Jinja2 |
 
-[Rapor dosyası](Sinyal_Analiz_Raporu.html) · HTML’yi indirip tarayıcıda açabilirsiniz.
-
 ## Mimari
 
 İş Yatırım fiyat verisi → teknik öznitelik tablosu → kayıtlı PyCaret modelleri → güven filtresi → Plotly ve Jinja2 ile HTML raporu. AutoGluon eğitimi ayrı bir deney hattıdır.
@@ -20,6 +18,15 @@
 | Öznitelik üretimi | [generate_ml_features.py](generate_ml_features.py), teknik göstergeleri ve üç dönem ileri hedefi hesaplar. [daily_features_only.py](daily_features_only.py), raporlama için hisse başına son 280 satırlık öznitelik tablosunu üretir. |
 | Model eğitimi | [autoML.py](autoML.py) üç dönemlik hedef üzerinde PyCaret ile modelleri karşılaştırır. [run_autogluon.py](run_autogluon.py) ayrı bir AutoGluon deneyi yürütür ve kendi eğitim ve tahmin tablolarını bekler. |
 | Raporlama | [visualize_signals_web.py](visualize_signals_web.py), kaydedilmiş üç ve beş dönemlik PyCaret modellerini yükler. Tahminleri %55 güven eşiğiyle filtreler, model ve referans sinyallerini Plotly grafiğinde ve özet tabloda gösterir. |
+
+## Rapor çıktıları
+
+İndirip tarayıcıda açabileceğiniz [sinyal raporu](Sinyal_Analiz_Raporu.html) hisse seçimi, üç ve beş dönemlik sinyal serileri ve kural tabanlı referans trendi içerir. Özet tabloda son sinyalin yönü, tarihi ve fiyatı görülür.
+
+Model değerlendirme dosyaları, her deney için tahmin edilen sınıfların referans sınıflarla nasıl eşleştiğini gösterir.
+
+- [Üç dönemlik modelin karışıklık matrisi](v2_experiment/CM_V2_Model_%283_Gun%29.png)
+- [Beş dönemlik modelin karışıklık matrisi](v3_experiment/CM_V3_Model_%285_Gun%29.png)
 
 ## Raporu yeniden oluşturma
 
