@@ -1,8 +1,16 @@
 # PYMU Dersi · BIST Trend Sinyali Analizi
 
-Üç ve beş dönemlik trend modellerinin sinyallerini aynı fiyat grafiğinde karşılaştıran bir ders projesi. Plotly tabanlı HTML raporu, hisseye göre model sinyallerini ve göstergelerden hesaplanan referans trendi incelemeyi sağlar.
+| Başlık | Açıklama |
+| --- | --- |
+| **Projenin amacı** | Üç ve beş dönemlik BIST trend modellerini aynı veri ve rapor üzerinden karşılaştırmak. |
+| **Ne yapar?** | Her hisse için model sinyallerini ve kural tabanlı referansı etkileşimli grafik ve özet tabloda gösterir. |
+| **Kullanılan teknolojiler** | Python, pandas, NumPy, PyCaret, AutoGluon, isyatirimhisse, Plotly, Jinja2 |
 
 [Rapor dosyası](Sinyal_Analiz_Raporu.html) · HTML’yi indirip tarayıcıda açabilirsiniz.
+
+## Mimari
+
+İş Yatırım fiyat verisi → teknik öznitelik tablosu → kayıtlı PyCaret modelleri → güven filtresi → Plotly ve Jinja2 ile HTML raporu. AutoGluon eğitimi ayrı bir deney hattıdır.
 
 ## Proje akışı
 
