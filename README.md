@@ -4,19 +4,37 @@ Bu proje, bir hissenin kural tabanlı trend değişimini **3 veya 5 işlem seans
 
 **Teknolojiler** · Python, pandas, NumPy, PyCaret, Plotly, Jinja2 ve ayrı eğitim deneyi için AutoGluon
 
-## ASELS · Üç grafiğin birlikte okunması
+## Kayıtlı raporda hedef ufku yakalayan örnekler
 
-[![ASELS için 3 seanslık ve 5 seanslık model sinyalleri ile referans trendin karşılaştırıldığı rapor](docs/sinyal-raporu.jpg)](docs/sinyal-raporu.jpg)
+[Rapor](reports/Sinyal_Analiz_Raporu.html) içindeki 186 hissenin 984 referans geçişi tarandı. Her olay için, modelin önceki referans geçişinden sonra ve kendi tahmin penceresi içinde aynı yöne dönmesi ve referans gününe kadar o yönde kalması arandı. İki model 289 geçişte birlikte erken sinyal verdi. Aşağıdaki dört olayda 3 seanslık model **tam 3**, 5 seanslık model **tam 5 işlem seansı** önceden aynı yönü işaretledi.
 
-Aşağıdaki tarihler, [kayıtlı HTML raporundaki](reports/Sinyal_Analiz_Raporu.html) ASELS serilerinin `1 → 0` geçişlerinden alınmıştır.
+| Hisse | Sinyal | 3 seans modeli | 5 seans modeli | Referans sinyal |
+| :--- | :--- | :--- | :--- | :--- |
+| [KCHOL](docs/kchol-sinyal.jpg) | SAT | 25 Aralık 2024 | 23 Aralık 2024 | 30 Aralık 2024 |
+| [THYAO](docs/thyao-sinyal.jpg) | AL | 14 Ocak 2025 | 10 Ocak 2025 | 17 Ocak 2025 |
+| [TRGYO](docs/trgyo-sinyal.jpg) | SAT | 7 Şubat 2025 | 5 Şubat 2025 | 12 Şubat 2025 |
+| [YKBNK](docs/ykbnk-sinyal.jpg) | AL | 7 Mart 2025 | 5 Mart 2025 | 12 Mart 2025 |
 
-| Grafikteki sıra | Sinyal serisi | SAT geçişi | Referansa göre |
-| :--- | :--- | :--- | :--- |
-| Üst | 3 seanslık model · V2 | 5 Kasım 2025 | **1 işlem seansı önce** |
-| Orta | 5 seanslık model · V3 | 6 Kasım 2025 | **Aynı seans** |
-| Alt | Kural tabanlı referans | 6 Kasım 2025 | Karşılaştırma noktası |
+**KCHOL · SAT geçişi.** Üstte 3 seanslık model, ortada 5 seanslık model, altta kural tabanlı referans bulunur. Aynı tarih ekseninde model işaretleri referans işaretinin solunda kalır. Görsellerde rapor ilgili tarih aralığına yakınlaştırılmıştır.
 
-Bu örnekte iki model de referansın yön değişimini yakalıyor. Erken uyarıyı üst grafikteki 3 seanslık model veriyor. Tablo başlığındaki **3 ve 5 seans**, modellerin hedef ufkudur. Gerçekleşen erken uyarı süresi, işaretlenen tarihler arasındaki farktan ölçülür.
+[![KCHOL için 3 ve 5 seanslık modellerin referanstan önce verdiği SAT işaretleri](docs/kchol-sinyal.jpg)](docs/kchol-sinyal.jpg)
+
+<details>
+<summary>THYAO, TRGYO ve YKBNK grafikleri</summary>
+
+**THYAO · AL geçişi**
+
+![THYAO için model ve referans AL işaretleri](docs/thyao-sinyal.jpg)
+
+**TRGYO · SAT geçişi**
+
+![TRGYO için model ve referans SAT işaretleri](docs/trgyo-sinyal.jpg)
+
+**YKBNK · AL geçişi**
+
+![YKBNK için model ve referans AL işaretleri](docs/ykbnk-sinyal.jpg)
+
+</details>
 
 ## Çalışma akışı
 
@@ -43,7 +61,7 @@ flowchart LR
 - [Etkileşimli sinyal raporu](reports/Sinyal_Analiz_Raporu.html) · HTML dosyasını indirip tarayıcıda açarak hisse ve karşılaştırma görünümünü seçebilirsiniz.
 - [3 seans karışıklık matrisi](v2_experiment/CM_V2_Model_%283_Gun%29.png) ve [5 seans karışıklık matrisi](v3_experiment/CM_V3_Model_%285_Gun%29.png) · Depoda kayıtlı model değerlendirme çıktıları.
 
-**Sonuçların kapsamı.** ASELS tablosu kaydedilmiş tarihsel rapordaki bir geçişi ölçer. Canlı erken uyarı performansını ölçmek için ileriye bakmayan öznitelikler, geçmişe dönük doldurma içermeyen bir filtre ve eğitim dışında bırakılmış tarihler gerekir.
+**Sonuçların kapsamı.** Tablo, kayıtlı ve filtrelenmiş tarihsel serilerdeki erken sinyal örneklerini gösterir. Taramada modelin referansla eşleşmeyen ek sinyalleri ayrıca sayılmadığı için 289 sayısı bir isabet oranı olarak yorumlanamaz. Canlı erken uyarı performansını ölçmek için ileriye bakmayan öznitelikler, geçmişe dönük doldurma içermeyen bir filtre ve eğitim dışında bırakılmış tarihler gerekir.
 
 ## Raporu yeniden oluşturma
 
