@@ -30,6 +30,8 @@ Karşılaştırma, HTML raporundaki `close` serisinden her sinyal gününün kap
 
 **AL sinyalinden sonra ne kadar yükselmiş?** Aynı hesapla THYAO iki sinyal kapanışından referansa kadar **%3,41** yükselmiş. YKBNK’de artış 3 seans modeli için **%4,22**, 5 seans modeli için **%5,02**.
 
+**Hisse başına fiyat farkı.** KCHOL’da erken SAT kapanışları referanstan sırasıyla **3,92 TL** ve **0,10 TL** daha yüksek. TRGYO’da fark **2,88 TL** ve **1,32 TL**. Erken AL kapanışları THYAO’da iki model için de **9,77 TL**, YKBNK’de sırasıyla **1,34 TL** ve **1,58 TL** daha düşük.
+
 Bunlar kayıtlı kapanışlar üzerinden yapılan fiyat karşılaştırmalarıdır. İşlem maliyetleri ve uygulama fiyatı hesaba katılmamıştır.
 
 **KCHOL · SAT geçişi.** Üstte 3 seanslık model, ortada 5 seanslık model, altta kural tabanlı referans bulunur. Aynı tarih ekseninde model işaretleri referans işaretinin solunda kalır. Görsellerde rapor ilgili tarih aralığına yakınlaştırılmıştır.
