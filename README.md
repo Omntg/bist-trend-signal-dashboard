@@ -15,6 +15,23 @@ Bu proje, bir hissenin kural tabanlı trend değişimini **3 veya 5 işlem seans
 | [TRGYO](docs/trgyo-sinyal.jpg) | SAT | 7 Şubat 2025 | 5 Şubat 2025 | 12 Şubat 2025 |
 | [YKBNK](docs/ykbnk-sinyal.jpg) | AL | 7 Mart 2025 | 5 Mart 2025 | 12 Mart 2025 |
 
+### Kapanış fiyatı farkı
+
+Karşılaştırma, HTML raporundaki `close` serisinden her sinyal gününün kapanışıyla hesaplandı. SAT için avantaj model kapanışının referanstan ne kadar yüksek olduğu, AL için model kapanışının referanstan ne kadar düşük olduğudur. Her iki yüzde de referans kapanışına bölünür.
+
+| Hisse | Sinyal | Referans kapanışı | 3 seans modeli | 5 seans modeli |
+| :--- | :--- | ---: | ---: | ---: |
+| KCHOL | SAT | 172,3562 TL | 176,2734 TL · **%2,27 daha yüksek** | 172,4518 TL · **%0,06 daha yüksek** |
+| THYAO | AL | 296,4843 TL | 286,7155 TL · **%3,29 daha düşük** | 286,7155 TL · **%3,29 daha düşük** |
+| TRGYO | SAT | 51,9323 TL | 54,8121 TL · **%5,55 daha yüksek** | 53,2542 TL · **%2,55 daha yüksek** |
+| YKBNK | AL | 33,06 TL | 31,72 TL · **%4,05 daha düşük** | 31,48 TL · **%4,78 daha düşük** |
+
+**SAT sinyalinden sonra ne kadar düşmüş?** Erken sinyal kapanışı baz alındığında referans gününe kadar KCHOL, 3 ve 5 seans modelleri için sırasıyla **%2,22** ve **%0,06** düşmüş. TRGYO’daki düşüşler **%5,25** ve **%2,48**.
+
+**AL sinyalinden sonra ne kadar yükselmiş?** Aynı hesapla THYAO iki sinyal kapanışından referansa kadar **%3,41** yükselmiş. YKBNK’de artış 3 seans modeli için **%4,22**, 5 seans modeli için **%5,02**.
+
+Bunlar kayıtlı kapanışlar üzerinden yapılan fiyat karşılaştırmalarıdır. İşlem maliyetleri ve uygulama fiyatı hesaba katılmamıştır.
+
 **KCHOL · SAT geçişi.** Üstte 3 seanslık model, ortada 5 seanslık model, altta kural tabanlı referans bulunur. Aynı tarih ekseninde model işaretleri referans işaretinin solunda kalır. Görsellerde rapor ilgili tarih aralığına yakınlaştırılmıştır.
 
 [![KCHOL için 3 ve 5 seanslık modellerin referanstan önce verdiği SAT işaretleri](docs/kchol-sinyal.jpg)](docs/kchol-sinyal.jpg)
