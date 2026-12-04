@@ -1,14 +1,21 @@
 # PYMU Dersi · BIST Trend Sinyali Analizi
 
-| Başlık | Açıklama |
-| --- | --- |
-| **Projenin amacı** | Üç ve beş dönemlik BIST trend modellerini aynı veri ve rapor üzerinden karşılaştırmak. |
-| **Ne yapar?** | Her hisse için model sinyallerini ve kural tabanlı referansı etkileşimli grafik ve özet tabloda gösterir. |
-| **Kullanılan teknolojiler** | Python, pandas, NumPy, PyCaret, AutoGluon, isyatirimhisse, Plotly, Jinja2 |
+Üç ve beş dönemlik iki BIST trend modelini aynı grafik üzerinde inceleyen ders projesi. Etkileşimli HTML raporu, model sinyallerini kural tabanlı referans trendle karşılaştırır.
+
+**Teknolojiler** · Python · pandas · PyCaret · AutoGluon · Plotly · Jinja2
 
 ## Mimari
 
-İş Yatırım fiyat verisi → teknik öznitelik tablosu → kayıtlı PyCaret modelleri → güven filtresi → Plotly ve Jinja2 ile HTML raporu. AutoGluon eğitimi ayrı bir deney hattıdır.
+```mermaid
+flowchart LR
+    data["İş Yatırım fiyat verisi"] --> features["Hisse başına öznitelik tablosu"]
+    features --> m3["Üç dönemlik model"]
+    features --> m5["Beş dönemlik model"]
+    m3 --> panel["Plotly ve Jinja2 · HTML raporu"]
+    m5 --> panel
+```
+
+Raporlama hattı kayıtlı PyCaret modellerini kullanır. Sınıf tahminleri önce güven eşiğine göre filtrelenir, ardından grafik ve özet tablo tek HTML dosyasında birleştirilir. AutoGluon betiği ayrı bir eğitim deneyidir.
 
 ## Proje akışı
 
@@ -23,10 +30,13 @@
 
 İndirip tarayıcıda açabileceğiniz [sinyal raporu](reports/Sinyal_Analiz_Raporu.html) hisse seçimi, üç ve beş dönemlik sinyal serileri ve kural tabanlı referans trendi içerir. Özet tabloda son sinyalin yönü, tarihi ve fiyatı görülür.
 
+![ASELS için üç ve beş dönemlik model sinyalleri ile referans trendin karşılaştırıldığı HTML raporu](docs/sinyal-raporu.jpg)
+
 Model değerlendirme dosyaları, her deney için tahmin edilen sınıfların referans sınıflarla nasıl eşleştiğini gösterir.
 
-- [Üç dönemlik modelin karışıklık matrisi](v2_experiment/CM_V2_Model_%283_Gun%29.png)
-- [Beş dönemlik modelin karışıklık matrisi](v3_experiment/CM_V3_Model_%285_Gun%29.png)
+| Üç dönemlik model | Beş dönemlik model |
+| --- | --- |
+| ![Üç dönemlik modelin karışıklık matrisi](v2_experiment/CM_V2_Model_%283_Gun%29.png) | ![Beş dönemlik modelin karışıklık matrisi](v3_experiment/CM_V3_Model_%285_Gun%29.png) |
 
 ## Klasör yapısı
 
