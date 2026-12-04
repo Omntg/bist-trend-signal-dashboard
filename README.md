@@ -1,54 +1,57 @@
-# PYMU Dersi · BIST Trend Sinyali Analizi
+# BIST Trend Sinyali Karşılaştırma Paneli
 
-Üç ve beş dönemlik iki BIST trend modelini aynı grafik üzerinde inceleyen ders projesi. Etkileşimli HTML raporu, model sinyallerini kural tabanlı referans trendle karşılaştırır.
+Bu proje, bir hissenin kural tabanlı trend değişimini **3 veya 5 işlem seansı önceden tahmin etmeyi** araştırır. İki tahmin ufku aynı hisse ve tarih ekseninde karşılaştırılır. Amaç, modelin ürettiği AL veya SAT geçişinin referans sinyalden ne kadar önce, sonra veya aynı seansta geldiğini görünür kılmaktır.
 
-**Teknolojiler** · Python · pandas · PyCaret · AutoGluon · Plotly · Jinja2
+**Teknolojiler** · Python, pandas, NumPy, PyCaret, Plotly, Jinja2 ve ayrı eğitim deneyi için AutoGluon
 
-## Mimari
+## ASELS · Üç grafiğin birlikte okunması
+
+[![ASELS için 3 seanslık ve 5 seanslık model sinyalleri ile referans trendin karşılaştırıldığı rapor](docs/sinyal-raporu.jpg)](docs/sinyal-raporu.jpg)
+
+Aşağıdaki tarihler, [kayıtlı HTML raporundaki](reports/Sinyal_Analiz_Raporu.html) ASELS serilerinin `1 → 0` geçişlerinden alınmıştır.
+
+| Grafikteki sıra | Sinyal serisi | SAT geçişi | Referansa göre |
+| :--- | :--- | :--- | :--- |
+| Üst | 3 seanslık model · V2 | 5 Kasım 2025 | **1 işlem seansı önce** |
+| Orta | 5 seanslık model · V3 | 6 Kasım 2025 | **Aynı seans** |
+| Alt | Kural tabanlı referans | 6 Kasım 2025 | Karşılaştırma noktası |
+
+Bu örnekte iki model de referansın yön değişimini yakalıyor. Erken uyarıyı üst grafikteki 3 seanslık model veriyor. Tablo başlığındaki **3 ve 5 seans**, modellerin hedef ufkudur. Gerçekleşen erken uyarı süresi, işaretlenen tarihler arasındaki farktan ölçülür.
+
+## Çalışma akışı
 
 ```mermaid
 flowchart LR
-    data["İş Yatırım fiyat verisi"] --> features["Hisse başına öznitelik tablosu"]
-    features --> m3["Üç dönemlik model"]
-    features --> m5["Beş dönemlik model"]
-    m3 --> panel["Plotly ve Jinja2 · HTML raporu"]
-    m5 --> panel
+    A["Tarih sıralı fiyat verisi"] --> B["Teknik öznitelikler"]
+    B --> C["3 seans modeli"]
+    B --> D["5 seans modeli"]
+    B --> R["Kural tabanlı referans"]
+    C --> F["Skor filtresi"]
+    D --> F
+    F --> G["Ortak tarih ekseninde HTML raporu"]
+    R --> G
 ```
 
-Raporlama hattı kayıtlı PyCaret modellerini kullanır. Sınıf tahminleri önce güven eşiğine göre filtrelenir, ardından grafik ve özet tablo tek HTML dosyasında birleştirilir. AutoGluon betiği ayrı bir eğitim deneyidir.
+1. **Veri hazırlama.** [Veri toplama](isyat_veri.py) İş Yatırım verisini Excel’e yazar. [Günlük öznitelik betiği](daily_features_only.py) her hisseyi tarihe göre sıralar, teknik göstergeleri hesaplar ve raporlama için son 280 satırı alır.
+2. **Tahmin.** [Rapor üreticisi](visualize_signals_web.py), [V2](v2_experiment/) ve [V3](v3_experiment/) dizinlerindeki kayıtlı PyCaret modelleriyle aynı öznitelik tablosunu puanlar. %55’in altındaki model skorları elenir. Boş kalan değerler önce önceki sınıfla, serinin başında kalan boşluklar ise ilk geçerli sınıfla doldurulur.
+3. **Karşılaştırma.** Plotly her seride `0 → 1` geçişini AL, `1 → 0` geçişini SAT olarak işaretler. Üçüncü grafikteki “Gerçekleşen”, fiyat hareketinden türetilen kural tabanlı referans sınıfıdır. Özet tablo, her serinin son sinyalini, tarihini ve fiyatını gösterir.
 
-## Proje akışı
+[PyCaret eğitim betiği](autoML.py) üç seanslık `TARGET_3D` hedefiyle çalışır. [AutoGluon betiği](run_autogluon.py) üç ve beş seanslık tabloları ayrı ayrı bekleyen bir eğitim deneyidir. HTML paneli kayıtlı PyCaret modellerini kullanır.
 
-| Aşama | Kod ve çıktı |
-| --- | --- |
-| Fiyat verisi | [isyat_veri.py](isyat_veri.py) veya [opt_veri.py](opt_veri.py), İş Yatırım verilerini indirip `hisse_verileri_2y.xlsx` adıyla kaydeder. |
-| Öznitelik üretimi | [generate_ml_features.py](generate_ml_features.py), teknik göstergeleri ve üç dönem ileri hedefi hesaplar. [daily_features_only.py](daily_features_only.py), raporlama için hisse başına son 280 satırlık öznitelik tablosunu üretir. |
-| Model eğitimi | [autoML.py](autoML.py) üç dönemlik hedef üzerinde PyCaret ile modelleri karşılaştırır. [run_autogluon.py](run_autogluon.py) ayrı bir AutoGluon deneyi yürütür ve kendi eğitim ve tahmin tablolarını bekler. |
-| Raporlama | [visualize_signals_web.py](visualize_signals_web.py), kaydedilmiş üç ve beş dönemlik PyCaret modellerini yükler. Tahminleri %55 güven eşiğiyle filtreler, model ve referans sinyallerini Plotly grafiğinde ve özet tabloda gösterir. |
+## Çıktılar
 
-## Rapor çıktıları
+- [Etkileşimli sinyal raporu](reports/Sinyal_Analiz_Raporu.html) · HTML dosyasını indirip tarayıcıda açarak hisse ve karşılaştırma görünümünü seçebilirsiniz.
+- [3 seans karışıklık matrisi](v2_experiment/CM_V2_Model_%283_Gun%29.png) ve [5 seans karışıklık matrisi](v3_experiment/CM_V3_Model_%285_Gun%29.png) · Depoda kayıtlı model değerlendirme çıktıları.
 
-İndirip tarayıcıda açabileceğiniz [sinyal raporu](reports/Sinyal_Analiz_Raporu.html) hisse seçimi, üç ve beş dönemlik sinyal serileri ve kural tabanlı referans trendi içerir. Özet tabloda son sinyalin yönü, tarihi ve fiyatı görülür.
-
-![ASELS için üç ve beş dönemlik model sinyalleri ile referans trendin karşılaştırıldığı HTML raporu](docs/sinyal-raporu.jpg)
-
-Model değerlendirme dosyaları, her deney için tahmin edilen sınıfların referans sınıflarla nasıl eşleştiğini gösterir.
-
-| Üç dönemlik model | Beş dönemlik model |
-| --- | --- |
-| ![Üç dönemlik modelin karışıklık matrisi](v2_experiment/CM_V2_Model_%283_Gun%29.png) | ![Beş dönemlik modelin karışıklık matrisi](v3_experiment/CM_V3_Model_%285_Gun%29.png) |
-
-## Klasör yapısı
-
-`v2_experiment/` ve `v3_experiment/` eğitilmiş modelleri ve değerlendirme grafiklerini, `reports/` üretilen raporu içerir. Çalıştırılabilir betikler kök dizindedir.
+**Sonuçların kapsamı.** ASELS tablosu kaydedilmiş tarihsel rapordaki bir geçişi ölçer. Canlı erken uyarı performansını ölçmek için ileriye bakmayan öznitelikler, geçmişe dönük doldurma içermeyen bir filtre ve eğitim dışında bırakılmış tarihler gerekir.
 
 ## Raporu yeniden oluşturma
 
-Depoda [280 satırlık öznitelik tablosu](280_gunluk_feature_seti_.xlsx), [üç dönemlik model](v2_experiment/) ve [beş dönemlik model](v3_experiment/) bulunur. Kaydedilmiş modellerle uyumlu bir PyCaret ortamında repo kökünden çalıştırın.
+Depoda [öznitelik tablosu](280_gunluk_feature_seti_.xlsx) ve iki kayıtlı model bulunur. Modellerin eğitildiği ortamla uyumlu bir PyCaret sürümüyle repo kökünden çalıştırın.
 
 ```bash
 python -m pip install pandas numpy openpyxl pycaret plotly jinja2
 python visualize_signals_web.py
 ```
 
-Betiğin ürettiği `reports/Sinyal_Analiz_Raporu.html` dosyasını tarayıcıda açın. Ham veriyi ve öznitelik tablosunu güncellemek için önce veri toplama betiklerinden birini, ardından `daily_features_only.py` dosyasını çalıştırın. Rapor tarihsel sinyalleri karşılaştırır.
+Çıktı `reports/Sinyal_Analiz_Raporu.html` yoluna yazılır. Öznitelikleri güncellemek için veri toplama betiğini ve ardından `daily_features_only.py` dosyasını çalıştırın.
